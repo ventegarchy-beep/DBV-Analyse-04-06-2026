@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DBV Technologies (DBV/DBVT) — Analyse — 04/06/2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#030a0f;--surface:#05101a;--sur2:#091620;--border:#102030;--head:#e8f8ff;--text:#90b8c8;--muted:#406070;--acc:#06b6d4;--acc2:#67e8f9;--green:#10b981;--orange:#fb923c;--red:#f43f5e;--yellow:#fbbf24;--violet:#a78bfa;}
+html{overflow-x:hidden;scroll-behavior:smooth;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden;}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 60px;}
+.hero{position:relative;padding:32px 0 8px;margin-bottom:22px;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:0;left:-20px;right:-20px;bottom:0;background:radial-gradient(ellipse 75% 55% at 90% 15%,rgba(6,182,212,.14) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 5% 85%,rgba(6,182,212,.07) 0%,transparent 55%);pointer-events:none;z-index:0;}
+.hero>*{position:relative;z-index:1;}
+.hpill{display:inline-block;background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.32);color:var(--acc2);font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:16px;overflow-wrap:break-word;}
+.htitle{font-size:clamp(40px,7vw,66px);font-weight:900;line-height:1;margin-bottom:10px;letter-spacing:-0.03em;color:var(--head);}
+.htitle .acc{color:var(--acc);}
+.hmeta-line{font-size:13.5px;color:var(--muted);margin-bottom:14px;font-weight:500;}
+.hdesc{font-size:14px;color:var(--text);font-style:italic;line-height:1.7;margin-bottom:22px;opacity:.9;}
+.hprice-row{display:flex;align-items:center;gap:14px;margin-bottom:8px;}
+.hprice{font-family:'JetBrains Mono',monospace;font-size:clamp(50px,8vw,76px);font-weight:700;color:var(--head);letter-spacing:-0.02em;line-height:1;}
+.hvar{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:700;padding:4px 12px;border-radius:6px;}
+.hvar.neg{background:rgba(244,63,94,.18);color:var(--red);}
+.hexch{font-size:13.5px;color:var(--muted);margin-bottom:16px;font-weight:500;}
+.hexch strong{color:var(--text);}
+.hdata{border-top:1px solid var(--border);padding-top:14px;display:flex;flex-direction:column;gap:6px;}
+.hdata div{font-size:13px;color:var(--muted);overflow-wrap:break-word;word-break:break-word;}
+.hdata div strong{color:var(--text);}
+.hdata .acc{color:var(--acc2);font-family:'JetBrains Mono',monospace;font-weight:600;}
+.hdata .grn{color:var(--green);font-weight:600;}
+.hdata .red{color:var(--red);font-weight:600;}
+.hdata .orn{color:var(--orange);font-weight:600;}
+.al{border-radius:10px;padding:13px 16px;margin-bottom:9px;font-size:13.5px;display:flex;gap:10px;align-items:flex-start;border:1px solid transparent;overflow-wrap:break-word;word-break:break-word;}
+.al strong{color:var(--head);}
+.ico{font-size:16px;flex-shrink:0;margin-top:1px;}
+.ag{background:rgba(16,185,129,.10);border-color:rgba(16,185,129,.22);}
+.aw{background:rgba(251,191,36,.09);border-color:rgba(251,191,36,.22);}
+.ab{background:rgba(6,182,212,.10);border-color:rgba(6,182,212,.22);}
+.ar{background:rgba(244,63,94,.10);border-color:rgba(244,63,94,.22);}
+.av{background:rgba(167,139,250,.09);border-color:rgba(167,139,250,.22);}
+.sec{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px 24px 20px;margin-bottom:18px;}
+.stitle{font-size:15px;font-weight:700;color:var(--head);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.stitle::after{content:'';flex:1;height:1px;background:linear-gradient(to right,var(--border),transparent);margin-left:8px;}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;}
+.tbl th{background:var(--sur2);color:var(--acc2);padding:9px 11px;text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;}
+.tbl td{padding:10px 11px;border-bottom:1px solid var(--border);vertical-align:top;overflow-wrap:break-word;word-break:break-word;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:nth-child(even) td{background:rgba(9,22,32,.5);}
+.tbl tr.hi td{background:rgba(6,182,212,.08);}
+.acct{color:var(--acc2);font-weight:600;}
+.kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;}
+.kpi{background:var(--sur2);border:1px solid var(--border);border-radius:9px;padding:12px 14px;min-width:0;}
+.kl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;}
+.kv{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:var(--head);line-height:1;}
+.kd{font-size:12px;margin-top:4px;}
+.kd.pos{color:var(--green);}.kd.neg{color:var(--red);}.kd.neu{color:var(--muted);}
+.ks{font-size:11px;color:var(--muted);margin-top:2px;}
+.fib-section{margin-bottom:18px;}
+.fib-title{font-size:13px;font-weight:700;color:var(--acc2);margin-bottom:10px;padding:7px 12px;background:rgba(6,182,212,.08);border-left:3px solid var(--acc);border-radius:0 6px 6px 0;}
+.frow{display:grid;grid-template-columns:68px 90px 1fr 90px;align-items:center;gap:7px;margin-bottom:5px;font-size:12.5px;}
+.fp{color:var(--muted);font-weight:600;font-size:11px;text-align:right;}
+.fpr{font-family:'JetBrains Mono',monospace;color:var(--head);font-size:13px;}
+.fbw{background:var(--sur2);border-radius:4px;height:6px;overflow:hidden;}
+.fb{height:100%;border-radius:4px;}
+.f100{background:var(--green);}.f78{background:#0e7490;}.f61{background:var(--acc);}.f50{background:var(--acc2);}
+.f38{background:var(--muted);}.f23{background:#0a2030;}.f0{background:var(--red);}
+.f61s{background:#a78bfa;}.f50s{background:#c4b5fd;}.f38s{background:#7c3aed;}.f23s{background:#4c1d95;}
+.fl{font-size:11px;color:var(--muted);}
+.fcur{display:grid;grid-template-columns:68px 90px 1fr 90px;align-items:center;gap:7px;margin:7px 0;background:linear-gradient(90deg,rgba(6,182,212,.15),rgba(6,182,212,.04));border:1px solid rgba(6,182,212,.45);border-radius:7px;padding:7px 5px;}
+.fcur .fp{color:var(--acc);font-weight:700;font-size:11px;}
+.fcur .fpr{color:var(--acc);font-size:14px;font-weight:700;}
+.tl{position:relative;padding-left:22px;overflow:hidden;}
+.tl::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(to bottom,var(--acc),transparent);}
+.tli{position:relative;padding:0 0 18px 16px;overflow:hidden;}
+.tli::before{content:'';position:absolute;left:-16px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--acc);border:2px solid var(--surface);}
+.tld{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;margin-bottom:4px;}
+.tlc{background:rgba(6,182,212,.18);color:var(--acc2);}
+.tlf{background:rgba(16,185,129,.14);color:var(--green);}
+.tlw{background:rgba(251,191,36,.12);color:var(--yellow);}
+.tln{background:rgba(244,63,94,.12);color:var(--red);}
+.tlo{background:rgba(251,146,60,.12);color:var(--orange);}
+.tlv{background:rgba(167,139,250,.12);color:var(--violet);}
+.tldate{font-size:12px;color:var(--muted);display:block;margin-top:2px;}
+.tldesc{font-size:13px;color:var(--text);margin-top:3px;line-height:1.6;overflow-wrap:break-word;word-break:break-word;}
+.scen{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+.scard{background:var(--sur2);border-radius:11px;padding:16px 14px;border:1px solid var(--border);position:relative;overflow:hidden;}
+.scard.bull::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--green);}
+.scard.neu::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--yellow);}
+.scard.bear::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--red);}
+.sl{font-size:13px;font-weight:700;margin-bottom:7px;}
+.sl.bull{color:var(--green);}.sl.neu{color:var(--yellow);}.sl.bear{color:var(--red);}
+.sp{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;line-height:1;margin-bottom:8px;}
+.sp.bull{color:var(--green);}.sp.neu{color:var(--yellow);}.sp.bear{color:var(--red);}
+.st{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:var(--head);margin-bottom:7px;}
+.sd{font-size:11.5px;color:var(--muted);line-height:1.55;word-break:break-word;}
+.scrow{display:grid;grid-template-columns:155px 1fr auto;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);}
+.scrow:last-child{border-bottom:none;}
+.scname{font-size:13px;color:var(--head);font-weight:600;}
+.scbw{background:var(--sur2);border-radius:5px;height:7px;overflow:hidden;}
+.scb{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--acc2));}
+.scval{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--acc2);}
+.scsub{font-size:11px;color:var(--muted);margin-top:3px;grid-column:1/-1;overflow-wrap:break-word;word-break:break-word;}
+.conclu{background:linear-gradient(135deg,rgba(6,182,212,.05),rgba(6,182,212,.01));border:1px solid rgba(6,182,212,.20);border-radius:14px;padding:24px;overflow:hidden;}
+.conclu h2{font-size:15px;font-weight:700;color:var(--head);margin-bottom:12px;}
+.pcgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;}
+.pros,.cons{background:var(--sur2);border-radius:9px;padding:14px;}
+.pros h4{color:var(--green);font-size:13px;margin-bottom:8px;}
+.cons h4{color:var(--red);font-size:13px;margin-bottom:8px;}
+.pros ul,.cons ul{list-style:none;font-size:12.5px;}
+.pros li,.cons li{padding:3px 0;display:flex;gap:7px;overflow-wrap:break-word;word-break:break-word;}
+.pros li::before{content:'✓';color:var(--green);flex-shrink:0;}
+.cons li::before{content:'✗';color:var(--red);flex-shrink:0;}
+.lgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px;}
+.lcard{background:var(--sur2);border-radius:9px;padding:12px 14px;border:1px solid var(--border);text-align:center;}
+.llab{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:5px;}
+.lval{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;}
+.ls .lval{color:var(--green);}.lr .lval{color:var(--red);}
+.hbox{background:rgba(6,182,212,.07);border:1px solid rgba(6,182,212,.17);border-radius:9px;padding:13px 15px;margin-top:11px;font-size:13px;overflow:hidden;overflow-wrap:break-word;word-break:break-word;}
+.hbt{font-size:12px;font-weight:600;color:var(--acc2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:7px;}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;}
+.pg{background:rgba(16,185,129,.14);color:var(--green);}
+.pr{background:rgba(244,63,94,.12);color:var(--red);}
+.py{background:rgba(251,191,36,.12);color:var(--yellow);}
+.pa{background:rgba(6,182,212,.14);color:var(--acc2);}
+.pv{background:rgba(167,139,250,.13);color:var(--violet);}
+.po{background:rgba(251,146,60,.13);color:var(--orange);}
+footer{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:18px 20px;font-size:12px;color:var(--muted);line-height:1.6;margin-top:20px;overflow:hidden;overflow-wrap:break-word;word-break:break-word;}
+footer strong{color:var(--text);}
+@media(max-width:600px){.htitle{font-size:clamp(34px,9vw,46px);}.hprice{font-size:clamp(44px,12vw,58px);}.scen{grid-template-columns:1fr;}.pcgrid{grid-template-columns:1fr;}.lgrid{grid-template-columns:1fr 1fr;}.scrow{grid-template-columns:1fr auto;}.frow,.fcur{grid-template-columns:58px 80px 1fr 70px;}}
+@keyframes fi{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.hero,.al,.sec,.conclu{animation:fi .4s ease both;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HERO V7 -->
+<div class="hero">
+  <div class="hpill">🩹 BIOTECH ALLERGIE PEDIATRIQUE · EPIT PATCH VIASKIN · VITESSE +31,8pp · BLA REAFFIRME AG 03/06 · PALFORZIA EXIT 31/07 · BREAKTHROUGH THERAPY · 7 ACHATS · CIBLE ~8,07€ · RSI 45,91 · MACD -0,32</div>
+  <h1 class="htitle"><span class="acc">DBV</span> Technologies</h1>
+  <p class="hmeta-line">Analyse CT/MT/LT — 04/06/2026 · 07h40 · PRT 1S · Cloture 03/06 (marche ferme) · RSI 45,91 · MACD -0,32 (negatif)</p>
+  <p class="hdesc">Societe biopharmaceutique de stade avance specialisee dans l'allergie alimentaire pediatrique. Technologie propriétaire : patch <strong>VIASKIN</strong> — immunotherapie epicutanee (EPIT), non-invasive, application quotidienne. Phase 3 VITESSE reussie (dec. 2025) : <strong>46,6% repondeurs vs 14,8% placebo (+31,8pp, seuil requis +15pp)</strong>. Designation <strong>Breakthrough Therapy</strong> → Priority Review FDA (6 mois). BLA VP 4-7 ans reaffirme lors de l'AG du 03/06/2026. Concurrent principal PALFORZIA discontinue le 31/07/2026. PRV VP 1-3 ans eligible : 100-150M$ non dilutif. Dual listing Euronext Paris (DBV) + Nasdaq (DBVT) — <strong>1 ADS = 5 actions ordinaires depuis 29/11/2024</strong>. CEO Daniel Tasse. ISIN FR0010417345.</p>
+  <div class="hprice-row">
+    <span class="hprice">3,036 €</span>
+    <span class="hvar neg">▼ -0,46%</span>
+  </div>
+  <div class="hexch"><strong>DBV</strong> Euronext Paris &nbsp;/&nbsp; <strong>DBVT</strong> Nasdaq &nbsp;·&nbsp; ~155 M actions &nbsp;·&nbsp; Cap ~<strong>470 M€</strong></div>
+  <div class="hdata">
+    <div>📅 Cloture <strong>03/06/2026</strong> · Marche ferme a 07h40 · PRT "Ferme" | RSI(14) : <span style="color:var(--yellow)">45,91</span> · MACD : <span style="color:var(--red);font-weight:600">-0,32 ⚠️</span></div>
+    <div>🔗 ISIN FR0010417345 · CEO Daniel Tasse · Chatillon (FR) + Warren NJ (USA) · <span style="color:var(--violet);font-weight:600">1 ADS DBVT = 5 actions DBV Paris (depuis 29/11/2024)</span></div>
+    <div>📈 Long terme Fib 61,8% : 2,975€ → <strong>cours AU-DESSUS (3,036€)</strong> · Court terme : entre 0% (2,888€) et 23,6% (3,604€)</div>
+    <div>💰 Tresorerie : <span class="grn">229 M$ au 31/03/2026</span> · Runway : <span class="orn">Q2 2027</span> · ATM Nasdaq actif · PRV VP 1-3 ans : <span class="grn">100-150 M$ potentiel non dilutif</span></div>
+    <div>🎯 Consensus : <span class="grn">7 Achats · 1 Vente (Goldman)</span> · Cible mediane <span class="acc">~8,07€</span> · Kempen <span class="acc">9€</span> (+196%)</div>
+    <div>⭐ Conviction : <span class="acc">6,4/10</span> · CT 🟡 NEUTRE · MT 🟢 HAUSSIER · LT 🟢 HAUSSIER CONDITIONNEL (binaire FDA)</div>
+  </div>
+  <p style="font-size:11px;color:var(--muted);margin-top:14px;opacity:.6">⚠️ Analyse non professionnelle (NPC) — A titre informatif — Aucun conseil en investissement — Capital a risque.</p>
+</div>
+
+<!-- ALERTES -->
+<div class="al ag">
+  <span class="ico">📢</span>
+  <div><strong>AG 03/06/2026 — DBV reaffirme le BLA Viaskin Peanut :</strong> Lors de l'Assemblee Generale Mixte d'hier matin, DBV Technologies a <strong>reaffirme publiquement sa visibilite financiere jusqu'aux donnees decisives de 2027</strong> et confirme la soumission du BLA pour Viaskin Peanut 4-7 ans. L'AG s'est deroulee sans incident notable (Boursorama, 04/06). Les resolutions ont ete adoptees — aucun signal negatif institutionnel. Signal positif : un AG clean pour un biotech en periode pre-BLA est un signe de cohesion interne forte.</div>
+</div>
+<div class="al ag">
+  <span class="ico">🚀</span>
+  <div><strong>PALFORZIA (Nestle/Aimmune) discontinue au 31/07/2026 — Vide concurrentiel historique :</strong> Nestle Health Science a annonce la fin de PALFORZIA (OIT orale peanut) au 31 juillet 2026. PALFORZIA etait <strong>le seul traitement approuve FDA pour l'allergie a l'arachide</strong>. A la date de decision FDA de Viaskin Peanut (~Q1 2027), il n'y aura <strong>AUCUN concurrent direct approuve sur le marche</strong>. Premiere fois depuis des annees que la fenetre est totalement degagee. La valeur de ce fait concurrentiel n'est pas encore pleinement integree dans les cours.</div>
+</div>
+<div class="al ag">
+  <span class="ico">🩺</span>
+  <div><strong>VITESSE Phase 3 — Donnees exceptionnellement solides :</strong> 46,6% de repondeurs vs 14,8% sous placebo — difference de <strong>+31,8 points de pourcentage</strong>, plus du double du seuil requis de 15pp. 654 enfants sur 86 sites mondiaux, taux d'adherence de 96,2%. "L'essai clinique d'immunotherapie le plus important jamais conduit dans les allergies alimentaires" (Daniel Tasse). Ces donnees sont quantitativement parmi les plus robustes vues en biotech allergie.</div>
+</div>
+<div class="al ab">
+  <span class="ico">🎟️</span>
+  <div><strong>PRV (Priority Review Voucher) — VP 1-3 ans eligible RPD-PRV : 100-150 M$ non dilutif :</strong> Le patch Viaskin pour les enfants 1-3 ans est eligible au <strong>Rare Pediatric Disease PRV</strong>. Si approuve (~2027-2028), le PRV peut etre vendu sur le marche secondaire pour 100-150M$ sans diluer les actionnaires. Programme PRV renouvele jusqu'en septembre 2029 (loi du 3 fevrier 2026). 63 PRV attribues depuis 2012. Cet actif est <strong>largement sous-estime par le marche</strong> — il pourrait a lui seul financer toute la commercialisation.</div>
+</div>
+<div class="al av">
+  <span class="ico">🔁</span>
+  <div><strong>ADS ratio : 1 ADS (DBVT Nasdaq) = 5 actions ordinaires (DBV Paris) :</strong> Reverse split ADS effectue le 29 novembre 2024 pour maintenir le prix DBVT conforme au seuil minimum Nasdaq. <strong>Convertir les objectifs USD : diviser par 5 puis convertir en EUR.</strong> Les objectifs en EUR (Kempen 9€, cible Boursorama 8,07€) s'appliquent directement a l'action Paris. Un objectif de 45$/ADS sur Nasdaq = 9€/action Paris.</div>
+</div>
+<div class="al ar">
+  <span class="ico">⚠️</span>
+  <div><strong>Going concern — Runway Q2 2027 (~12 mois) avec ATM actif :</strong> La tresorerie (229 M$ au 31/03/2026) finance jusqu'au Q2 2027. Le cash burn s'accelere : -47,6 M$ au Q1 2026 (vs -27,1 M$ Q1 2025). <strong>Mais : DBV dispose d'un programme ATM (At-The-Market) actif sur Nasdaq</strong> permettant des levees graduelles moins dilutives qu'une AK classique. La Priority Review (6 mois) raccourcit le chemin vers l'approbation. Si le BLA est accepte en revue par la FDA, les conditions de financement s'amelioreront drastiquement.</div>
+</div>
+<div class="al aw">
+  <span class="ico">🐻</span>
+  <div><strong>Position courte declaree — Zorg Teck Biotechnology Master Fund :</strong> Un fonds a declare une position vendeuse sur DBV Technologies (visible Boursorama 04/06). Signal a surveiller. Les fonds short parient soit sur une dilution (ATM), soit sur un CRL FDA, soit sur les deux. Historique de 2 CRL (2020 + 2023) a ne pas ignorer — meme si le dossier VITESSE est techniquement plus robuste.</div>
+</div>
+
+<!-- KPIs -->
+<div class="sec">
+  <h2 class="stitle"><span>📊</span> KPIs cles — 04/06/2026 07h40</h2>
+  <div class="kg">
+    <div class="kpi"><div class="kl">Cours (cloture)</div><div class="kv">3,036€</div><div class="kd neg">▼ -0,46%</div><div class="ks">Cloture 03/06/2026</div></div>
+    <div class="kpi"><div class="kl">RSI (14)</div><div class="kv" style="color:var(--yellow)">45,91</div><div class="kd neg">Sous 50 — neutre-</div><div class="ks">Legerement baissier</div></div>
+    <div class="kpi"><div class="kl">MACD Zéro Lag</div><div class="kv" style="font-size:15px;color:var(--red)">-0,32</div><div class="kd neg">Negatif ⚠️</div><div class="ks">Bearish persistant</div></div>
+    <div class="kpi"><div class="kl">Fib LT 61,8%</div><div class="kv" style="font-size:15px;color:var(--green)">2,975€</div><div class="kd pos">Cours AU-DESSUS</div><div class="ks">Support long terme</div></div>
+    <div class="kpi"><div class="kl">Fib CT 23,6%</div><div class="kv" style="font-size:15px;color:var(--orange)">3,604€</div><div class="kd neg">Cours SOUS</div><div class="ks">Resistance CT cle</div></div>
+    <div class="kpi"><div class="kl">Tresorerie Q1</div><div class="kv" style="font-size:15px;color:var(--green)">229 M$</div><div class="kd pos">Au 31/03/2026</div><div class="ks">+ ATM Nasdaq actif</div></div>
+    <div class="kpi"><div class="kl">VITESSE donnees</div><div class="kv" style="font-size:13px;color:var(--green)">46,6%</div><div class="kd pos">vs 14,8% (+31,8pp)</div><div class="ks">Seuil requis : 15pp</div></div>
+    <div class="kpi"><div class="kl">BLA VP 4-7 ans</div><div class="kv" style="font-size:14px;color:var(--acc2)">H1 2026</div><div class="kd pos">Reaffirme AG 03/06</div><div class="ks">Breakthrough Therapy</div></div>
+    <div class="kpi"><div class="kl">PDUFA estimee</div><div class="kv" style="font-size:14px;color:var(--acc2)">~Q1 2027</div><div class="kd pos">Priority Review 6 mois</div><div class="ks">Catalyseur binaire ultime</div></div>
+    <div class="kpi"><div class="kl">Palforzia exit</div><div class="kv" style="font-size:14px;color:var(--green)">31/07/2026</div><div class="kd pos">Zero concurrent direct</div><div class="ks">Au moment du lancement</div></div>
+    <div class="kpi"><div class="kl">PRV potentiel</div><div class="kv" style="font-size:14px;color:var(--violet)">~130 M$</div><div class="kd pos">Non dilutif</div><div class="ks">VP 1-3 ans si approuve</div></div>
+    <div class="kpi"><div class="kl">JP Morgan capital</div><div class="kv" style="font-size:14px">&gt;10%</div><div class="kd pos">Seuil AMF janv. 2026</div><div class="ks">Anchor institutionnel</div></div>
+  </div>
+</div>
+
+<!-- SOCIETE -->
+<div class="sec">
+  <h2 class="stitle"><span>🩹</span> DBV Technologies — Plateforme EPIT &amp; Pipeline</h2>
+  <p style="font-size:13.5px;margin-bottom:14px;color:var(--text);">DBV Technologies developpe une platforme d'<strong style="color:var(--acc2)">immunotherapie epicutanee (EPIT)</strong> via le patch VIASKIN. Principe : desensibilisation progressive par application cutanee quotidienne de proteines allergenes — <em>sans injection, sans risque de reaction systemique</em>. Profil de tolerance superieur a l'OIT orale (PALFORZIA). Marche cible initial : ~3 M d'enfants allergiques a l'arachide aux USA — marche potentiel de 1,5 a 2 Mds$/an. Extension possible : 1-3 ans, lait, autres allergenes.</p>
+  <table class="tbl">
+    <colgroup><col style="width:21%"><col style="width:20%"><col style="width:14%"><col style="width:45%"></colgroup>
+    <thead><tr><th>Programme</th><th>Indication</th><th>Stade</th><th>Jalon / Note</th></tr></thead>
+    <tbody>
+      <tr><td class="acct">Viaskin Peanut 4-7 ans</td><td>Allergie arachide 4-7 ans</td><td><span class="pill pg">BLA H1 2026</span></td><td>BLA reaffirme lors de l'AG du 03/06. Breakthrough Therapy → Priority Review 6 mois. PDUFA ~Q1 2027. Catalyseur #1.</td></tr>
+      <tr><td class="acct">Viaskin Peanut 1-3 ans</td><td>Allergie arachide 1-3 ans</td><td><span class="pill pa">Phase 3 en cours</span></td><td>COMFORT Toddlers (~480 sujets, demarre Q2 2025). BLA prevu H2 2026. Procédure acceleree demandee. PRV RPD eligible. Catalyseur #2.</td></tr>
+      <tr><td class="acct">Viaskin Peanut 6-12 mois</td><td>Nourrissons allergiques</td><td><span class="pill py">Phase 2 planifiee</span></td><td>Nouvelle etude Phase 2 dont lancement annonce. Extension du marche vers les plus jeunes patients. Optionnalite LT.</td></tr>
+      <tr><td class="acct">Viaskin Milk</td><td>Allergie au lait de vache</td><td><span class="pill pa">Phase 2b</span></td><td>Etude Phase 2b en cours. Extension de la plateforme EPIT au-dela de l'arachide. Marche additionnel significatif.</td></tr>
+    </tbody>
+  </table>
+  <div class="hbox"><div class="hbt">Contexte concurrentiel post-Palforzia — opportunite historique</div>A date de decision FDA (~Q1 2027), le marche de l'allergie a l'arachide sera <strong>sans traitement approuve</strong> (Palforzia sorti le 31/07/2026). DBV sera la premiere societe a pouvoir combler ce vide medical si la FDA approuve Viaskin Peanut. La question du prix de lancement (~3 000-5 000$/an) et du remboursement est le seul element commercial non encore defini. Sur la base des lancements de medicaments orphelins/rares sans concurrent, les marges initiales pourraient etre tres elevees.</div>
+</div>
+
+<!-- ANALYSE TECHNIQUE -->
+<div class="sec">
+  <h2 class="stitle"><span>📈</span> Analyse technique — 1S (Semaine) · Dual Fibonacci</h2>
+  <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">Deux tracés Fibonacci simultanément actifs sur le chart PRT — lecture combinée necessaire pour identifier les zones d'interet.</p>
+
+  <!-- FIBO LONG TERME -->
+  <div class="fib-section">
+    <div class="fib-title">📐 Trace 1 — Long terme : 0,51€ (creux absolu) → 4,499€ (ATH swing)</div>
+    <div>
+      <div class="frow"><div class="fp">100%</div><div class="fpr">4,499€</div><div class="fbw"><div class="fb f100" style="width:100%"></div></div><div class="fl">ATH swing — resistance ultime (ligne rouge chart)</div></div>
+      <div class="frow"><div class="fp">78,6%</div><div class="fpr">3,646€</div><div class="fbw"><div class="fb f78" style="width:78.6%"></div></div><div class="fl">Zone haute — non encore testee</div></div>
+      <div class="fcur"><div class="fp">▶ ACTUEL</div><div class="fpr">3,036€</div><div class="fbw"><div class="fb" style="width:63.3%;background:linear-gradient(90deg,var(--acc),var(--acc2))"></div></div><div style="font-size:11px;color:var(--acc);font-weight:700">-0,46% · 63,3%</div></div>
+      <div class="frow"><div class="fp">61,8%</div><div class="fpr">2,975€</div><div class="fbw"><div class="fb f61" style="width:61.8%"></div></div><div class="fl">⬅ Support cle long terme — cours +2,0% au-dessus</div></div>
+      <div class="frow"><div class="fp">50%</div><div class="fpr">2,505€</div><div class="fbw"><div class="fb f50" style="width:50%"></div></div><div class="fl">Support intermediaire — stop mental</div></div>
+      <div class="frow"><div class="fp">38,2%</div><div class="fpr">2,034€</div><div class="fbw"><div class="fb f38" style="width:38.2%"></div></div><div class="fl">Support fort — zone verte chart</div></div>
+      <div class="frow"><div class="fp">0%</div><div class="fpr">0,510€</div><div class="fbw"><div class="fb f0" style="width:5%"></div></div><div class="fl">Creux absolu historique</div></div>
+    </div>
+  </div>
+
+  <!-- FIBO COURT TERME -->
+  <div class="fib-section">
+    <div class="fib-title" style="border-left-color:var(--violet);color:var(--violet);">📐 Trace 2 — Court terme : 2,888€ (creux nov. 2024) → ~5,922€ (extension)</div>
+    <div>
+      <div class="frow"><div class="fp" style="color:var(--violet)">61,8%</div><div class="fpr">4,762€</div><div class="fbw"><div class="fb f61s" style="width:100%"></div></div><div class="fl">Resistance CT haute — objectif MT post-BLA</div></div>
+      <div class="frow"><div class="fp" style="color:var(--violet)">50%</div><div class="fpr">4,404€</div><div class="fbw"><div class="fb f50s" style="width:80%"></div></div><div class="fl">Objectif MT intermediaire</div></div>
+      <div class="frow"><div class="fp" style="color:var(--violet)">38,2%</div><div class="fpr">4,046€</div><div class="fbw"><div class="fb f38s" style="width:60%"></div></div><div class="fl">TP1 court terme — ligne rouge horizontale chart</div></div>
+      <div class="frow"><div class="fp" style="color:var(--violet)">23,6%</div><div class="fpr">3,604€</div><div class="fbw"><div class="fb f23s" style="width:40%"></div></div><div class="fl">⬅ Resistance CT immediate — cours sous ce niveau</div></div>
+      <div style="display:grid;grid-template-columns:68px 90px 1fr 90px;align-items:center;gap:7px;margin:5px 0;background:rgba(6,182,212,.10);border:1px solid rgba(6,182,212,.30);border-radius:6px;padding:6px 5px;"><div style="color:var(--acc);font-weight:700;font-size:11px;text-align:right">▶ ACTUEL</div><div style="font-family:'JetBrains Mono',monospace;color:var(--acc);font-size:13px;font-weight:700">3,036€</div><div class="fbw"><div style="height:6px;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:4px;width:5.7%"></div></div><div style="font-size:11px;color:var(--acc)">5,7% du trace CT</div></div>
+      <div class="frow"><div class="fp" style="color:var(--violet)">0%</div><div class="fpr">2,888€</div><div class="fbw"><div class="fb f0" style="width:5%"></div></div><div class="fl">Base CT — support fort (creux nov. 2024)</div></div>
+    </div>
+    <div class="hbox" style="margin-top:10px"><div class="hbt">Lecture combinee des 2 traces</div>Le cours (3,036€) est <strong>entre les deux traces</strong> : au-dessus du support long terme 61,8% (2,975€) = soutenu ; mais sous la resistance CT 23,6% (3,604€) = pression haussiere. Un franchissement de 3,604€ signalerait la reprise de la tendance CT. La zone de tension est <strong>3,000€ - 3,604€</strong>. Un repli sous 2,975€ (LT 61,8%) ouvrirait vers 2,505€.</div>
+  </div>
+
+  <!-- INDICATEURS -->
+  <h3 style="font-size:13px;color:var(--acc2);margin:18px 0 10px;font-weight:600;">Indicateurs</h3>
+  <table class="tbl">
+    <colgroup><col style="width:21%"><col style="width:13%"><col style="width:43%"><col style="width:23%"></colgroup>
+    <thead><tr><th>Indicateur</th><th>Valeur</th><th>Lecture</th><th>Signal</th></tr></thead>
+    <tbody>
+      <tr><td><strong>RSI (14)</strong></td><td style="font-family:'JetBrains Mono',monospace;color:var(--yellow)">45,91</td><td>Sous 50 — neutre/legerement baissier. Non sur-vendu — plancher pas encore atteint. Confirme la consolidation.</td><td><span class="pill py">Neutre -</span></td></tr>
+      <tr><td><strong>MACD Zéro Lag</strong></td><td style="font-family:'JetBrains Mono',monospace;color:var(--red)">-0,32</td><td>Negatif — momentum hebdomadaire pas encore retourne. En amelioration progressive depuis le bas (etait -0.4+ il y a quelques semaines).</td><td><span class="pill pr">Negatif / Improving</span></td></tr>
+      <tr><td><strong>Distance ATH</strong></td><td style="font-family:'JetBrains Mono',monospace">-32,5%</td><td>Le cours est a -32,5% de l'ATH (4,499€). Correction classique post-annonce positive. La consolidation pre-BLA cree une base.</td><td><span class="pill py">Zone consolidation</span></td></tr>
+      <tr><td><strong>Volume</strong></td><td style="font-family:'JetBrains Mono',monospace">3,116k</td><td>Volume normal post-AG. Pas de signal directionnel particulier. Surveiller une hausse des volumes sur le franchissement de 3,604€.</td><td><span class="pill pa">Normal</span></td></tr>
+      <tr><td><strong>Performance 1 an</strong></td><td style="font-family:'JetBrains Mono',monospace;color:var(--green)">+116%</td><td>+116% sur 12 mois malgre la consolidation depuis l'ATH. Tendance longue terme haussiere intacte.</td><td><span class="pill pg">Haussier 1 an</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- CONSENSUS -->
+<div class="sec">
+  <h2 class="stitle"><span>🔬</span> Consensus analystes — Avec correction ADS ratio</h2>
+  <div style="background:rgba(167,139,250,.09);border:1px solid rgba(167,139,250,.22);border-radius:9px;padding:11px 14px;margin-bottom:14px;">
+    <strong style="color:var(--violet);">⚠️ Ratio ADS obligatoire :</strong> <span style="font-size:13px;color:var(--text)">1 ADS DBVT (Nasdaq) = 5 actions ordinaires DBV (Paris) depuis le 29/11/2024. Objectif Nasdaq en $ / 5 / 1,08 = objectif Paris en €. Les cibles en € ci-dessous sont deja converties et s'appliquent directement a l'action Paris.</span>
+  </div>
+  <table class="tbl">
+    <colgroup><col style="width:16%"><col style="width:26%"><col style="width:13%"><col style="width:12%"><col style="width:33%"></colgroup>
+    <thead><tr><th>Analyste</th><th>Maison</th><th>Recommandation</th><th>Objectif</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>—</td><td><strong>Kempen Capital Mgmt</strong></td><td><span class="pill pg">Achat fort</span></td><td style="font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--green)">9,00€</td><td>Revise de 11€ a 9€ le 30/04/2026 (burn Q1 eleve) — maintenu Achat. +196% upside.</td></tr>
+      <tr><td>4 analystes</td><td><strong>Achat Fort (x4)</strong></td><td><span class="pill pg">Strong Buy</span></td><td style="font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--green)">~7-9€</td><td>Couverture institutionnelle large — 4 recommendations Strong Buy au 23/05/2026</td></tr>
+      <tr><td>3 analystes</td><td><strong>Achat / Surperf. (x3)</strong></td><td><span class="pill pg">Buy/Outperform</span></td><td style="font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--green)">~6-8€</td><td>3 recommandations Achat/Surperformance additionnelles</td></tr>
+      <tr><td>—</td><td><strong>Goldman Sachs</strong></td><td><span class="pill pr">Vente</span></td><td style="font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--red)">N/D</td><td>Seule voix discordante — 1 Vente sur 8 analystes. Probablement sur dilution ATM + CRL risk.</td></tr>
+    </tbody>
+  </table>
+  <div class="hbox" style="margin-top:12px">
+    <div class="hbt">Consensus consolide au 04/06/2026</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:8px;margin-bottom:10px;font-size:13px;">
+      <div style="text-align:center"><div style="color:var(--muted);font-size:11px;margin-bottom:3px">ACHAT FORT</div><div style="font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--green)">4</div></div>
+      <div style="text-align:center"><div style="color:var(--muted);font-size:11px;margin-bottom:3px">ACHAT</div><div style="font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--green)">3</div></div>
+      <div style="text-align:center"><div style="color:var(--muted);font-size:11px;margin-bottom:3px">VENTE</div><div style="font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--red)">1</div></div>
+      <div style="text-align:center"><div style="color:var(--muted);font-size:11px;margin-bottom:3px">CIBLE BOURSORAMA</div><div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--yellow)">~8,07€</div></div>
+      <div style="text-align:center"><div style="color:var(--muted);font-size:11px;margin-bottom:3px">UPSIDE MEDIANE</div><div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--green)">+166%</div></div>
+    </div>
+    <p style="font-size:12px;color:var(--muted)">7 analystes Achat (dont 4 Strong Buy) pour 1 Vente. Consensus Boursorama au 03/06 : ~8,07€ (+166% upside). JP Morgan >10% du capital depuis jan. 2026. La quasi-unanimite des professionnels est haussiere — l'ecart cours/consensus reflete le risque regulatoire FDA non encore leve.</p>
+  </div>
+</div>
+
+<!-- CHRONOLOGIE -->
+<div class="sec">
+  <h2 class="stitle"><span>🗓️</span> Chronologie complete</h2>
+  <div class="tl">
+    <div class="tli"><span class="tld tln">CRL FDA x2 (2020 + 2023)</span><span class="tldate">2020 · 2023</span><p class="tldesc">Deux refus FDA (Complete Response Letters) sur des versions precedentes du programme. Ces echecs ont conduit a la restructuration totale de l'etude pivot → VITESSE avec des criteres mieux definis et un accord prealable FDA sur le design. Le 3eme passage doit etre le bon.</p></div>
+    <div class="tli"><span class="tld tlf">Accord FDA sur donnees innocuite</span><span class="tldate">Mars 2025</span><p class="tldesc">La FDA accepte d'utiliser les donnees OLE (Open Label Extension) de VITESSE a la place de COMFORT 6 mois pour le dossier BLA. Acceleration de ~1 an du calendrier de depot. Point de bascule strategique.</p></div>
+    <div class="tli"><span class="tld tlf">Levee 166,7 M€ (BSA/ABSA)</span><span class="tldate">Mars–Janvier 2025/26</span><p class="tldesc">Warrants exerces integralement : 166,7 M€ leves. Tresorerie portee a 229 M$ au 31/03/2026. Runway Q2 2027 confirme. Programme ATM Nasdaq actif pour financement additionnel progressif.</p></div>
+    <div class="tli"><span class="tld tlf">VITESSE Phase 3 — Resultats positifs</span><span class="tldate">16 decembre 2025</span><p class="tldesc">46,6% repondeurs vs 14,8% (difference +31,8pp, seuil requis 15pp). 654 enfants, 86 sites, adherence 96,2%. Plus grand essai immunotherapie allergies alimentaires. Depassement massif du critere de succes.</p></div>
+    <div class="tli"><span class="tld tlf">JP Morgan franchit 10% du capital</span><span class="tldate">Janvier 2026</span><p class="tldesc">JP Morgan Chase declare a l'AMF avoir franchi indirectement le seuil de 10% du capital. Signal de confiance institutionnel majeur sur le dossier clinique.</p></div>
+    <div class="tli"><span class="tld tlf">Resultats Q1 2026</span><span class="tldate">30 avril 2026</span><p class="tldesc">Tresorerie 229 M$ au 31/03/2026. Perte nette Q1 : 47,6 M$ (vs 27,1 M$ Q1 2025) — hausse liee aux depenses de preparation BLA + equipe commerciale USA. Deux BLA confirmes pour 2026. Runway Q2 2027 reaffirme. Kempen revise 11€ → 9€ mais maintient Achat.</p></div>
+    <div class="tli"><span class="tld tlv">AG Mixte — BLA reaffirme</span><span class="tldate">3 juin 2026 — HIER</span><p class="tldesc">AG tenue hier matin. DBV Technologies a reaffirme publiquement le BLA pour Viaskin Peanut 4-7 ans et confirme sa visibilite financiere jusqu'aux "donnees decisives de 2027". AG sans incident — signal positif de coherence institutionnelle. Resolutions adoptees.</p></div>
+    <div class="tli"><span class="tld tlc">⚡ CATALYSEUR — Annonce BLA soumis</span><span class="tldate">Avant le 30 juin 2026 (H1 2026)</span><p class="tldesc">L'annonce officielle de la soumission du BLA est attendue d'ici fin juin 2026. La reaffirmation en AG le 03/06 confirme que le depot est imminent. Cette annonce declenchera probablement un mouvement de cours significatif a la hausse.</p></div>
+    <div class="tli"><span class="tld tlo">Palforzia discontinue</span><span class="tldate">31 juillet 2026</span><p class="tldesc">Nestle Health Science retire PALFORZIA du marche US. A partir de cette date, aucun traitement approuve FDA pour l'allergie a l'arachide. Si Viaskin Peanut est approuve (~Q1 2027), DBV dispose d'une exclusivite de fait sur le marche.</p></div>
+    <div class="tli"><span class="tld tlc">⚡ CATALYSEUR — Resultats S1 2026</span><span class="tldate">29 juillet 2026</span><p class="tldesc">Resultats semestriels. Mise a jour tresorerie (burn rate post-soumission BLA), etat avancement programmes, update commercialisation USA.</p></div>
+    <div class="tli"><span class="tld tlc">⚡ CATALYSEUR — Acceptation BLA par FDA</span><span class="tldate">Aout-Septembre 2026 (~60 jours apres depot)</span><p class="tldesc">La FDA dispose de 60 jours pour accepter ou refuser le dossier (RTF = Refuse To File). En cas d'acceptation + Priority Review, la date de decision (PDUFA) sera fixee a 6 mois. Un RTF serait tres negatif.</p></div>
+    <div class="tli"><span class="tld tlc">⚡ CATALYSEUR — Decision FDA (PDUFA)</span><span class="tldate">~Q1 2027 (Priority Review)</span><p class="tldesc">LE catalyseur binaire ultime. Approbation → commercialisation USA (potentiellement 1,5-2 Mds$ de marche accessible), revisions massives des cibles, transformation de l'entreprise. CRL (refus) → fort repli probable mais pas fatal si motifs gérables. DBV a survécu à 2 CRL.</p></div>
+    <div class="tli"><span class="tld tlv">PRV VP 1-3 ans</span><span class="tldate">~2027-2028 (si BLA 1-3 ans approuve)</span><p class="tldesc">Le patch Viaskin 1-3 ans est eligible RPD-PRV. Approbation FDA = PRV vendable 100-150 M$ non dilutif. Ce montant seul couvrirait plus d'un an de cash burn — sans emettre une seule action.</p></div>
+  </div>
+</div>
+
+<!-- COMPARAISON -->
+<div class="sec">
+  <h2 class="stitle"><span>⚖️</span> Comparaison sectorielle</h2>
+  <table class="tbl">
+    <colgroup><col style="width:19%"><col style="width:10%"><col style="width:11%"><col style="width:14%"><col style="width:46%"></colgroup>
+    <thead><tr><th>Societe</th><th>Ticker</th><th>Cap.</th><th>Stade</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>Allergy Therapeutics</td><td>AGY</td><td>~50 M£</td><td>Commercial EU</td><td>UK, allergy shots — profil commercial avance mais technologie differente (sous-cutanee, pas epicutanee). Tréso plus faible.</td></tr>
+      <tr><td>ALK-Abello</td><td>ALK B</td><td>~3,5 Mds DKK</td><td>Commercial</td><td>Leader mondial allergy shots (SCIT/SLIT). Plus grand et etabli — concurrent indirect. Standard of care actuel.</td></tr>
+      <tr class="hi"><td><strong>DBV Technologies</strong></td><td><strong>DBV/DBVT</strong></td><td><strong>~470 M€</strong></td><td><strong>BLA H1 2026</strong></td><td style="color:var(--yellow)"><strong>Unique en EPIT non-invasive. Marche degage (Palforzia exit). PRV potentiel 100-150M$. 7/8 analystes Achat. Risque : CRL history (x2), going concern Q2 2027, binary FDA.</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SCENARIOS -->
+<div class="sec">
+  <h2 class="stitle"><span>🎯</span> Scénarios probabilises</h2>
+  <div class="scen">
+    <div class="scard bull"><div class="sl bull">🟢 Haussier</div><div class="sp bull">45%</div><div class="st">→ 4,046€ puis 4,762€</div><div class="sd"><strong>Declencheurs :</strong><br>· Annonce BLA soumis (avant 30 juin)<br>· FDA accepte le dossier (pas de RTF)<br>· Priority Review → PDUFA Q1 2027<br>· Palforzia exit confirme le 31/07<br>· COMFORT Toddlers donnees positives<br><br><strong>Horizon :</strong> 3-9 mois<br><em>CT: franchissement 3,604€ (Fib 23,6%)<br>MT: 4,046€ (Fib CT 38,2%)</em></div></div>
+    <div class="scard neu"><div class="sl neu">🟡 Neutre</div><div class="sp neu">33%</div><div class="st">→ 2,975€ – 3,604€</div><div class="sd"><strong>Declencheurs :</strong><br>· BLA soumis mais pas d'enthousiasme<br>· ATM progressif = dilution lente<br>· Attente PDUFA dans la tension<br>· Marche en mode "show me"<br><br><strong>Horizon :</strong> 1-4 mois<br><em>Range Fib LT 61,8% (2,975€) – CT 23,6% (3,604€)</em></div></div>
+    <div class="scard bear"><div class="sl bear">🔴 Baissier</div><div class="sp bear">22%</div><div class="st">→ 2,505€ puis 2,034€</div><div class="sd"><strong>Declencheurs :</strong><br>· RTF FDA sur le BLA (scenario rare)<br>· Acceleration ATM = forte dilution<br>· COMFORT Toddlers donnees decevantes<br>· Short interest (Zorg Teck) amplifie<br><br><strong>Horizon :</strong> 1-2 mois<br><em>Retour Fib LT 50% (2,505€) voire 38,2%</em></div></div>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:10px;padding:8px 12px;background:var(--sur2);border-radius:7px;">Biais haussier MT (45%) justifié par BLA reaffirme en AG, Palforzia exit, 7/8 analystes Achat, VITESSE +31,8pp, PRV potentiel. Risque CT : RSI/MACD negatifs + consolidation.</p>
+</div>
+
+<!-- SCORE -->
+<div class="sec">
+  <h2 class="stitle"><span>⭐</span> Score de conviction</h2>
+  <div class="scrow"><div><div class="scname">Technique</div><div style="font-size:11px;color:var(--muted)">Pondération 25%</div></div><div><div class="scbw"><div class="scb" style="width:45%"></div></div></div><div class="scval">4,5 / 10</div><div class="scsub">RSI 45,91 sous 50 (-) · MACD -0,32 negatif (-) · Cours au-dessus LT Fib 61,8% (support) (+) · Cours sous CT Fib 23,6% (resistance 3,604€) (-) · Performance 1 an +116% (tendance LT haussiere +) · Bollinger compression (breakout possible +/-) · MACD en amelioration progressive (+)</div></div>
+  <div class="scrow"><div><div class="scname">Fondamentaux</div><div style="font-size:11px;color:var(--muted)">Pondération 25%</div></div><div><div class="scbw"><div class="scb" style="width:70%"></div></div></div><div class="scval">7,0 / 10</div><div class="scsub">VITESSE +31,8pp (2x le seuil requis) (+++) · Technologie EPIT non-invasive unique (+) · Palforzia exit = marche degage au lancement (+++) · JP Morgan >10% (+) · PRV RPD 100-150M$ non dilutif (+) · Breakthrough Therapy designation (+) · Viaskin Milk Phase 2b en cours (+) · MAIS perte Q1 -47,6M$ (burn accelere) (-) · CRL historiques x2 (2020+2023) (-) · Zero revenu commercial (-)</div></div>
+  <div class="scrow"><div><div class="scname">Catalyseurs</div><div style="font-size:11px;color:var(--muted)">Pondération 20%</div></div><div><div class="scbw"><div class="scb" style="width:90%"></div></div></div><div class="scval">9,0 / 10</div><div class="scsub">BLA VP 4-7 ans reaffirme AG 03/06 — annonce imminent avant 30/06 (+++) · Breakthrough Therapy → Priority Review 6 mois → PDUFA ~Q1 2027 (+) · Palforzia exit 31/07 (+++) · BLA VP 1-3 ans H2 2026 + PRV eligible (+) · PDUFA Q1 2027 = 9 mois max (+) · Resultats S1 2026 (29 juillet) (+)</div></div>
+  <div class="scrow"><div><div class="scname">Consensus</div><div style="font-size:11px;color:var(--muted)">Pondération 15%</div></div><div><div class="scbw"><div class="scb" style="width:75%"></div></div></div><div class="scval">7,5 / 10</div><div class="scsub">7 Achat (4 Strong Buy + 3 Buy) vs 1 Vente Goldman (+) · Kempen 9€ (+196%) (+) · Consensus Boursorama 8,07€ (+166%) (+) · JP Morgan >10% = confiance institutionnelle (+) · Unanimite professionnelle (sans Goldman) (+) · Kempen a baisse de 11€ a 9€ (burn Q1) (-)</div></div>
+  <div class="scrow"><div><div class="scname">Risques</div><div style="font-size:11px;color:var(--muted)">Pondération 15%</div></div><div><div class="scbw"><div class="scb" style="width:40%"></div></div></div><div class="scval">4,0 / 10</div><div class="scsub">Going concern Q2 2027 — moins de 12 mois (-) · Burn rate accelere : -47,6M$/Q1 (annualise ~-190M$) (-) · ATM Nasdaq actif = dilution progressive (+/-) · PRV VP 1-3 ans = financement non dilutif potentiel (+) · CRL historiques x2 (-) · Short interest (Zorg Teck) (-) · FDA = decision binaire pure (-) · Tresorerie 229M$ couvre jusqu'a la PDUFA (+)</div></div>
+  <div style="margin-top:20px;background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.22);border-radius:11px;padding:16px 20px;display:flex;align-items:center;gap:14px;">
+    <span style="font-size:32px">⭐</span>
+    <div>
+      <div style="color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px">Score global pondéré</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:700;color:var(--orange)">6,4 / 10</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px">= (4,5×0,25) + (7,0×0,25) + (9,0×0,20) + (7,5×0,15) + (4,0×0,15) = 1,125 + 1,75 + 1,80 + 1,125 + 0,60</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONCLUSION -->
+<div class="conclu">
+  <h2>Conclusion et Avis personnel</h2>
+  <p style="font-size:13.5px;color:var(--text);line-height:1.75;margin-bottom:14px;">DBV Technologies est un dossier a <strong style="color:var(--acc2)">conviction forte sur le MT/LT</strong>, dans une fenetre reglementaire et concurrentielle exceptionnelle. Trois elements rarement reunis simultanément : donnees Phase 3 solides (+31,8pp vs 15pp requis), marche degage par la sortie de Palforzia, et PRV non dilutif de 100-150M$ en vue sur la tranche 1-3 ans. L'AG d'hier confirme la coherence interne et reaffirme le BLA — un signal que le management ne doute pas du dossier.</p>
+  <p style="font-size:13.5px;color:var(--text);line-height:1.75;margin-bottom:14px;">Le seul risque non maitrisable est la <strong style="color:var(--red)">decision binaire FDA</strong>. DBV a un historique douloureux (CRL 2020 + 2023), mais le dossier VITESSE est structurellement different — accord prealable FDA sur le design, criteres depasses de facon significative, Breakthrough Therapy en poche. La Priority Review raccourcit le chemin a 6 mois. Le burn rate eleve (-47,6M$/Q1) est le point de surveillance principal.</p>
+  <div style="background:rgba(6,182,212,.07);border:1px solid rgba(6,182,212,.17);border-radius:9px;padding:14px 16px;margin-bottom:16px;font-size:13.5px;color:var(--text)"><strong style="color:var(--acc2)">Mon avis franc :</strong> C'est le dossier biotech avec le meilleur rapport risque/potentiel de la cote française en ce moment. La combinaison BLA imminent + Palforzia exit + PRV potentiel + 7 analystes Achat est rarissime. L'entree ideale : <strong>sur l'annonce du BLA soumis</strong> (avant le 30 juin) ou sur un retour sur 2,975€ (LT 61,8%) si la consolidation se poursuit. <strong>Stop mental : 2,505€ (Fib LT 50%)</strong>. Ne jamais mettre une position importante sur un binaire medical.</div>
+  <div class="pcgrid">
+    <div class="pros"><h4>Arguments haussiers MT/LT</h4><ul><li>VITESSE : +31,8pp vs seuil de 15pp requis</li><li>BLA reaffirme lors de l'AG du 03/06</li><li>Breakthrough Therapy → PDUFA Q1 2027</li><li>Palforzia exit 31/07 = zero concurrent direct</li><li>PRV VP 1-3 ans : 100-150M$ non dilutif</li><li>7 achats / 1 vente — consensus 8,07€</li><li>JP Morgan >10% — confiance institutionnelle</li><li>Viaskin Milk Phase 2b en cours</li><li>Technologie EPIT unique — patent protected</li></ul></div>
+    <div class="cons"><h4>Arguments baissiers CT</h4><ul><li>RSI 45,91 sous 50 — MACD -0,32 negatif</li><li>Going concern Q2 2027 (~12 mois)</li><li>Burn Q1 2026 : -47,6M$ (annualise -190M$)</li><li>ATM Nasdaq actif = dilution progressive</li><li>CRL historiques FDA x2 (2020 + 2023)</li><li>Short interest (Zorg Teck fund declare)</li><li>Zero revenu commercial — financement marche</li><li>FDA = decision binaire pure (0 ou 100)</li></ul></div>
+  </div>
+  <h3 style="font-size:13px;color:var(--acc2);margin-bottom:12px;font-weight:600;">Niveaux cles</h3>
+  <div class="lgrid">
+    <div class="lcard ls"><div class="llab">Support LT</div><div class="lval">2,975€</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Fib 61,8% — a tenir</div></div>
+    <div class="lcard ls"><div class="llab">Stop mental</div><div class="lval">2,505€</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Fib 50% — seuil alerte</div></div>
+    <div class="lcard ls"><div class="llab">Base CT</div><div class="lval">2,888€</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Creux nov. 2024</div></div>
+    <div class="lcard lr"><div class="llab">Resistance CT 1</div><div class="lval">3,604€</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Fib CT 23,6%</div></div>
+    <div class="lcard lr"><div class="llab">Resistance CT 2</div><div class="lval">4,046€</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Fib CT 38,2%</div></div>
+    <div class="lcard lr"><div class="llab">ATH long terme</div><div class="lval">4,499€</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Fib 100%</div></div>
+  </div>
+  <div style="margin-top:16px;background:var(--sur2);border-radius:9px;padding:13px 16px;">
+    <h4 style="font-size:13px;color:var(--orange);margin-bottom:8px;font-weight:600;">Catalyseurs dates a surveiller</h4>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;">
+      <div>📌 <strong>Avant 30 juin 2026</strong> — Annonce BLA soumis (declencheur CT)</div>
+      <div>📌 <strong>29 juillet 2026</strong> — Resultats S1 2026 (tresorerie post-BLA)</div>
+      <div>📌 <strong>31 juillet 2026</strong> — Palforzia discontinue (marche degage)</div>
+      <div>📌 <strong>Aout-sept. 2026</strong> — Acceptation BLA (pas de RTF = signal fort)</div>
+      <div>📌 <strong>~Q1 2027</strong> — PDUFA date FDA (binaire ultime)</div>
+      <div>📌 <strong>H2 2026</strong> — BLA VP 1-3 ans + PRV RPD eligibilite</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>Sources verifiees :</strong>
+  GlobeNewsWire/DBV IR (VITESSE 46,6% vs 14,8% +31,8pp, 16/12/2025 · accord FDA donnees innocuite 24/03/2025 · BLA H1 2026 reaffirme) ·
+  Boursorama (AG 03/06/2026 — DBV reaffirme BLA + visibilite financiere 2027 · Zorg Teck short declare · cours 3,036€ · consensus 8,07€) ·
+  GlobeNewsWire (resultats Q1 2026 : tresorerie 229M$, perte -47,6M$, runway Q2 2027 · 30/04/2026) ·
+  GlobeNewsWire (JP Morgan franchit 10% capital AMF · jan. 2026) ·
+  Guide PRV Biotech 02/06/2026 (PRV eligibilite VP 1-3 ans RPD · Palforzia discontinuation 31/07/2026 · ADS ratio 1:5 · programme PRV renouvele sept. 2029) ·
+  Analyse DBV precedente 23/05/2026 (consensus 7 achats 1 vente · Kempen 9€ · performance 1 an +120%) ·
+  ProRealTime (graphique 1S · RSI 45,90868 · MACD -0,32349 · Fibonacci dual trace · cloture 03/06/2026)<br><br>
+  <strong>Disclaimer NPC :</strong> Analyse non professionnelle (NPC) a titre strictement informatif. Ne constitue pas un conseil en investissement ni une solicitation. Actif a risque — volatilite extreme possible autour des evenements reglementaires. Avant tout investissement, consultez un conseiller agree.<br><br>
+  <em>Analyse generee le 04/06/2026 a 07h40 · PROMPT MASTER V7 · Format Forum Boursorama</em>
+</footer>
+
+</div>
+
+<div id="lvclock" style="position:fixed;bottom:8px;right:12px;background:rgba(6,182,212,.22);color:#67e8f9;font-size:10px;padding:3px 8px;border-radius:4px;font-family:'JetBrains Mono',monospace;z-index:9999">DBV 04/06</div>
+<script>
+(function(){function fmt(n){return String(n).padStart(2,'0');}function tick(){var d=new Date();document.getElementById('lvclock').textContent='DBV '+fmt(d.getHours())+'h'+fmt(d.getMinutes());}tick();setInterval(tick,10000);})();
+</script>
+</body>
+</html>
